@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToánTHPT Hub — Nền tảng Ôn thi THPT Quốc gia Môn Toán</title>
+  <meta name="description" content="Kho tài liệu Toán THPT, thi thử chấm điểm trực tiếp, trợ lý AI Gemini và diễn đàn Toán học dành cho học sinh ôn thi THPT Quốc gia.">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <!-- Data & Core -->
+  <script defer src="./js/data/curriculum.js"></script>
+  <script defer src="./js/data/practiceBank.js"></script>
+  <script defer src="./js/data/seedExams.js"></script>
+  <script defer src="./js/data/seedForum.js"></script>
+  <script defer src="./js/core/storage.js"></script>
+  <script defer src="./js/core/mathRender.js"></script>
+  <script defer src="./js/core/examParser.js"></script>
+  <script defer src="./js/core/geminiService.js"></script>
+
+  <!-- Views & Coordinator -->
+  <script defer src="./js/views/catalogView.js"></script>
+  <script defer src="./js/views/practiceView.js"></script>
+  <script defer src="./js/views/examsView.js"></script>
+  <script defer src="./js/views/aiView.js"></script>
+  <script defer src="./js/views/forumView.js"></script>
+  <script defer src="./js/views/accountView.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#catalog" class="brand" data-route="catalog">
+        <span class="brand-logo" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>ToánTHPT Hub</strong>
+          <small>Ôn thi THPTQG Môn Toán</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#catalog" class="nav-link active" data-route="catalog">
+          <span class="nav-icon">📚</span> Mục lục tài liệu
+        </a>
+        <a href="#practice" class="nav-link" data-route="practice">
+          <span class="nav-icon">⚡</span> Ôn tập
+        </a>
+        <a href="#exams" class="nav-link" data-route="exams">
+          <span class="nav-icon">📝</span> Thi thử & Chấm điểm
+        </a>
+        <a href="#ai" class="nav-link" data-route="ai">
+          <span class="nav-icon">✨</span> Trợ lý AI Gemini
+        </a>
+        <a href="#forum" class="nav-link" data-route="forum">
+          <span class="nav-icon">💬</span> Diễn đàn Toán
+        </a>
+        <a href="#account" class="nav-link" data-route="account">
+          <span class="nav-icon">👤</span> Tài khoản
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm btn-outline-light" id="openAiSettingsBtn" title="Cài đặt Gemini AI">
+          ⚙ Cài đặt AI
+        </button>
+        <a href="#account" class="user-pill" id="topbarUserPill" data-route="account">
+          <span class="user-avatar-sm" id="topbarAvatar">?</span>
+          <span class="user-name-sm" id="topbarUserName">Đăng nhập</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container" id="appRoot">
+      <div class="loading-box">Đang tải dữ liệu ToánTHPT Hub...</div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ToánTHPT Hub</strong> — Nền tảng ôn thi THPT Quốc gia Môn Toán (Chương trình GDPT 2018).
+      </div>
+      <div class="footer-authors">
+        <span>Nhóm tác giả:</span>
+        <strong>Nguyễn Minh Đức</strong> · <strong>Nguyễn Thành Trung</strong> · <strong>Trần Duy Phúc</strong>
+      </div>
+      <div class="footer-meta">
+        <span>Dữ liệu lưu cục bộ trên trình duyệt (localStorage)</span> ·
+        <button type="button" class="link-btn" id="resetDemoDataBtn">Khôi phục dữ liệu mặc định</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Modal -->
+  <div class="modal-backdrop" id="globalModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="globalModalTitle">
+      <div class="modal-header">
+        <h3 id="globalModalTitle">Thông báo</h3>
+        <button type="button" class="modal-close" id="globalModalClose" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body" id="globalModalBody"></div>
+      <div class="modal-footer" id="globalModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+</html>
